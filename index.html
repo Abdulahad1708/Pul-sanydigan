@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pul Sanagich</title>
+<link rel="stylesheet" href="./styl.css">
+</head>
+<body>
+
+  <div class="box">
+    <h1>💵 Pul Sanagich</h1>
+
+    <!-- Jami summa ko'rinadigan qism -->
+    <div class="total-box">
+      <p>Jami summa:</p>
+      <h2 id="jamiSumma">0 so'm</h2>
+      <span id="jamiSoni">0 ta kupyura</span>
+    </div>
+
+    <!-- Kupyuralar ro'yxati -->
+    <div class="list">
+      <div class="row">
+        <span>200 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="200000" oninput="hisobla()">
+        <strong id="sub-200000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>100 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="100000" oninput="hisobla()">
+        <strong id="sub-100000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>50 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="50000" oninput="hisobla()">
+        <strong id="sub-50000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>20 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="20000" oninput="hisobla()">
+        <strong id="sub-20000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>10 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="10000" oninput="hisobla()">
+        <strong id="sub-10000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>5 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="5000" oninput="hisobla()">
+        <strong id="sub-5000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>2 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="2000" oninput="hisobla()">
+        <strong id="sub-2000">0 so'm</strong>
+      </div>
+
+      <div class="row">
+        <span>1 000 so'm</span>
+        <input type="number" min="0" placeholder="0" data-pul="1000" oninput="hisobla()">
+        <strong id="sub-1000">0 so'm</strong>
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="tozalash()">Tozalash</button>
+  </div>
+
+  <!-- Kupyuralarni hisoblaydigan qism -->
+  <script>
+    function hisobla() {
+      const inputlar = document.querySelectorAll('input[data-pul]');
+      let jami = 0;
+      let jamiDona = 0;
+
+      inputlar.forEach(input => {
+        const qiymat = Number(input.dataset.pul);
+        const soni = Math.max(0, Number(input.value) || 0);
+        const natija = qiymat * soni;
+
+        jami += natija;
+        jamiDona += soni;
+
+        document.getElementById('sub-' + qiymat).textContent = format(natija) + " so'm";
+      });
+
+      document.getElementById('jamiSumma').textContent = format(jami) + " so'm";
+      document.getElementById('jamiSoni').textContent = jamiDona + " ta kupyura";
+    }
+
+    function tozalash() {
+      document.querySelectorAll('input[data-pul]').forEach(input => input.value = '');
+      hisobla();
+    }
+
+    function format(son) {
+      return son.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+  </script>
+
+</body>
+</html>
